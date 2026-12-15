@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Wrench,
   History,
+  Printer,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/page-header";
@@ -52,8 +53,15 @@ export default async function ServiceJobDetailPage({
   return (
     <div className="mx-auto max-w-4xl">
       {isNew && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">
-          <CheckCircle2 className="h-5 w-5" /> Service job created.
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">
+          <span className="flex items-center gap-2">
+            <CheckCircle2 className="h-5 w-5" /> Service job created. Print a tag to stick on the item.
+          </span>
+          <Link href={`/services/${job.id}/print?auto=1`}>
+            <Button>
+              <Printer className="h-4 w-4" /> Print 80mm tag
+            </Button>
+          </Link>
         </div>
       )}
 
@@ -62,6 +70,11 @@ export default async function ServiceJobDetailPage({
         subtitle={job.itemName}
         action={
           <div className="flex flex-wrap gap-2">
+            <Link href={`/services/${job.id}/print`}>
+              <Button variant="outline">
+                <Printer className="h-4 w-4" /> Print tag
+              </Button>
+            </Link>
             <Link href={`/services/${job.id}/edit`}>
               <Button variant="outline">
                 <Pencil className="h-4 w-4" /> Edit

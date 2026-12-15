@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 type Mode = "a4" | "thermal";
 
-async function printThermalReceipt(onAfterPrint?: () => void) {
+export async function printThermalReceipt(onAfterPrint?: () => void) {
   const receipt = document.querySelector<HTMLElement>(".print-thermal");
   if (!receipt) throw new Error("Thermal receipt was not found.");
 
